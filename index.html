@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>깨비짱픽 | AI 비서 꿀템 저장소</title>
+  <meta name="description" content="깨비짱픽(@kkaebijjang.pick) — AI 비서와 함께 찾은 외근·살림·육아 꿀템을 모아 둔 링크 페이지">
+  <meta name="theme-color" content="#C9355A">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="깨비짱픽 | AI 비서 꿀템 저장소">
+  <meta property="og:description" content="🤖 AI 비서랑 쿠팡 파트너스 도전 중 · 외근·살림·육아 찐템">
+  <meta property="og:image" content="https://goeun1174.github.io/kkaebijjang-pick/profile.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="./profile.png">
+  <link rel="apple-touch-icon" href="./profile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <style>
+    :root {
+      --coral: #C9355A;
+      --coral-deep: #A92447;
+      --coral-soft: #FFF0F3;
+      --coral-tint: #FFE7ED;
+      --coral-line: #F4D3DB;
+      --cream: #FFF9F5;
+      --cream-deep: #FFF1E9;
+      --white: #FFFFFF;
+      --ink: #2B2225;
+      --ink-soft: #6B585E;
+      --ink-faint: #857077;
+      --shadow: 0 10px 28px rgba(201, 53, 90, 0.10);
+      --shadow-soft: 0 4px 14px rgba(201, 53, 90, 0.07);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(520px 300px at 88% -40px, rgba(255, 179, 197, 0.30), transparent 70%),
+        radial-gradient(420px 280px at -60px 220px, rgba(255, 217, 190, 0.30), transparent 70%),
+        var(--cream);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    img { display: block; max-width: 100%; }
+
+    button, input { font: inherit; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* ---------- 공정위 대가성 고지 (최상단) ---------- */
+    .disclosure {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      background: linear-gradient(180deg, #FFE9EF 0%, var(--coral-soft) 100%);
+      border-bottom: 1px solid var(--coral-line);
+      padding: 10px 16px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    }
+    .disclosure-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    .disclosure-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: none;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.6;
+    }
+    .disclosure-text {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #7A2B42;
+      font-weight: 600;
+    }
+
+    /* ---------- 레이아웃 ---------- */
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- 프로필 ---------- */
+    .profile {
+      padding: 30px 0 22px;
+      text-align: center;
+      animation: rise 0.55s ease both;
+    }
+    .avatar-ring {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 16px;
+      padding: 4px;
+      border-radius: 50%;
+      background: conic-gradient(from 210deg, #FFB3C1, #C9355A, #FFD9A8, #FF8FA8, #C9355A, #FFB3C1);
+      box-shadow: 0 12px 26px rgba(201, 53, 90, 0.22);
+    }
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--cream);
+      background: var(--coral-soft);
+    }
+    .handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--coral);
+    }
+    .handle .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #3EC07A;
+      box-shadow: 0 0 0 2px rgba(62, 192, 122, 0.22);
+    }
+    .brand {
+      margin: 0 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      column-gap: 8px;
+      row-gap: 2px;
+      line-height: 1.25;
+    }
+    .brand-name {
+      font-family: "Jua", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      font-size: 29px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--coral);
+    }
+    .brand-sep {
+      color: var(--coral-line);
+      font-size: 20px;
+      font-weight: 300;
+    }
+    .brand-sub {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .bio {
+      display: inline-block;
+      max-width: 100%;
+      margin: 0;
+      padding: 7px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(244, 211, 219, 0.85);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+
+    /* ---------- 검색 + 카테고리 ---------- */
+    .discover {
+      padding-bottom: 4px;
+      animation: rise 0.55s 0.08s ease both;
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 50px;
+      padding: 0 8px 0 16px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1.5px solid var(--coral-line);
+      box-shadow: var(--shadow-soft);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .search:focus-within {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 4px rgba(201, 53, 90, 0.12), var(--shadow-soft);
+    }
+    .search-icon { width: 19px; height: 19px; flex: none; color: var(--coral); }
+    .search input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .search input::placeholder { color: #A29096; font-weight: 500; }
+    .search input::-webkit-search-cancel-button { display: none; }
+    .search-clear {
+      flex: none;
+      width: 36px; height: 36px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 0; border-radius: 50%;
+      background: var(--coral-soft);
+      color: var(--coral);
+      font-size: 18px; line-height: 1;
+      cursor: pointer;
+    }
+    .search-clear:hover { background: var(--coral-tint); }
+    .search-clear[hidden] { display: none; }
+
+    .tabs {
+      display: flex;
+      gap: 5px;
+      margin-top: 12px;
+      padding: 2px 2px 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: none;
+      scroll-snap-align: center;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--coral-line);
+      background: var(--white);
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .tab:hover { border-color: #E7A9B9; color: var(--coral-deep); }
+    .tab:active { transform: scale(0.97); }
+    .tab:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+    .tab[aria-selected="true"] {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(201, 53, 90, 0.24);
+    }
+
+    /* ---------- 링크 목록 ---------- */
+    .links-section { padding: 20px 0 8px; animation: rise 0.55s 0.16s ease both; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .section-head h2::before {
+      content: "";
+      width: 8px; height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #FF8FA8, var(--coral));
+    }
+    .count {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--coral-line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-faint);
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .link-grid[hidden] { display: none; }
+
+    .link-card {
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--white);
+      border: 1px solid #F7E4E9;
+      box-shadow: var(--shadow-soft);
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: #EAB3C1;
+      box-shadow: var(--shadow);
+    }
+    .link-card:active { transform: scale(0.992); }
+    .link-card:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+    .link-thumb {
+      flex: none;
+      width: 58px;
+      border-radius: 14px;
+      background: var(--coral-soft);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 27px;
+      line-height: 1;
+    }
+    .link-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .link-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .link-cat {
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--coral-tint);
+      color: var(--coral-deep);
+    }
+    .link-num { color: var(--ink-faint); }
+    .link-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .link-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .link-foot {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .link-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--coral);
+    }
+    .link-go {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    /* ---------- DAY 1 상태 카드 ---------- */
+    .day-one {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 22px 24px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(260px 170px at 100% 0%, rgba(255, 184, 199, 0.34), transparent 70%),
+        radial-gradient(240px 160px at 0% 100%, rgba(255, 224, 191, 0.36), transparent 70%),
+        var(--white);
+      border: 1px solid var(--coral-line);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .day-one[hidden] { display: none; }
+    .day-one .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--coral-line);
+      color: var(--coral-deep);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px rgba(201, 53, 90, 0.08);
+    }
+    .day-one .pill .pulse {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--coral);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    .day-one-icon {
+      width: 68px; height: 68px;
+      margin: 16px auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: var(--coral-soft);
+      border: 1px dashed #F0B8C6;
+      font-size: 31px;
+    }
+    .day-one h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .day-one-msg {
+      margin: 0 auto 18px;
+      max-width: 300px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .btn-instagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #F58529 0%, #E1306C 48%, #C9355A 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(201, 53, 90, 0.26);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn-instagram:hover { filter: brightness(1.04); box-shadow: 0 12px 24px rgba(201, 53, 90, 0.32); }
+    .btn-instagram:active { transform: scale(0.98); }
+    .btn-instagram:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 3px; }
+    .btn-instagram svg { width: 20px; height: 20px; flex: none; }
+    .btn-instagram strong { font-weight: 800; }
+    .day-one-foot {
+      margin: 12px 0 0;
+      font-size: 11.5px;
+      color: var(--ink-faint);
+    }
+
+    /* ---------- 푸터 ---------- */
+    footer {
+      padding: 26px 0 36px;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.7;
+      color: var(--ink-faint);
+    }
+    footer .foot-disclosure {
+      max-width: 360px;
+      margin: 0 auto 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 240, 243, 0.75);
+      border: 1px solid rgba(244, 211, 219, 0.7);
+      color: #7A2B42;
+      font-weight: 600;
+    }
+    footer .copyright { margin: 0; }
+    footer .copyright strong { color: var(--coral); font-weight: 700; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---------- 데스크톱 ---------- */
+    @media (min-width: 720px) {
+      .disclosure-inner {
+        max-width: 680px;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+      }
+      .wrap { max-width: 680px; padding: 0 24px; }
+      .profile { padding: 44px 0 28px; }
+      .avatar-ring { width: 138px; height: 138px; }
+      .brand-name { font-size: 33px; }
+      .brand-sub { font-size: 18px; }
+      .bio { font-size: 13.5px; }
+      .tabs { gap: 8px; }
+      .tab { font-size: 13.5px; padding: 8px 15px; }
+      .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .links-section { padding-top: 26px; }
+      .day-one { padding: 34px 34px 30px; }
+      .day-one-msg { max-width: 380px; font-size: 14px; }
+      .btn-instagram { max-width: 340px; margin: 0 auto; }
+      footer { padding-top: 30px; padding-bottom: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 공정위 대가성 고지 (최상단 고정 배치) -->
+  <aside class="disclosure" role="note" aria-label="쿠팡 파트너스 대가성 고지">
+    <div class="disclosure-inner">
+      <span class="disclosure-badge">대가성 고지</span>
+      <p class="disclosure-text">이 페이지의 링크를 통해 구매 시 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </aside>
+
+  <div class="wrap">
+
+    <!-- 프로필 -->
+    <header class="profile">
+      <div class="avatar-ring">
+        <img src="./profile.png" alt="깨비짱픽 프로필 — 윙크하며 손 흔드는 아기 도깨비" width="138" height="138">
+      </div>
+      <p class="handle"><span class="dot" aria-hidden="true"></span>@kkaebijjang.pick</p>
+      <h1 class="brand">
+        <span class="brand-name">깨비짱픽</span>
+        <span class="brand-sep" aria-hidden="true">|</span>
+        <span class="brand-sub">AI 비서 꿀템 저장소</span>
+      </h1>
+      <p class="bio">🤖 AI 비서랑 쿠팡 파트너스 도전 중 · 외근·살림·육아 찐템</p>
+    </header>
+
+    <!-- 검색 + 카테고리 탭 -->
+    <section class="discover" aria-label="꿀템 찾기">
+      <label class="search" for="searchInput">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.6-3.6"></path>
+        </svg>
+        <span class="sr-only">꿀템 검색</span>
+        <input id="searchInput" type="search" inputmode="search" enterkeyhint="search"
+               placeholder="꿀템 검색 (예: 핫팩, 보조배터리)" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+      </label>
+
+      <nav id="tabs" class="tabs" role="tablist" aria-label="카테고리"></nav>
+    </section>
+
+    <!-- 상품 링크 -->
+    <main>
+      <section class="links-section" aria-labelledby="linksTitle">
+        <div class="section-head">
+          <h2 id="linksTitle">꿀템 링크</h2>
+          <span id="resultCount" class="count" aria-live="polite">0개</span>
+        </div>
+
+        <div id="linkGrid" class="link-grid" hidden></div>
+
+        <!-- DAY 1 · 첫 상품 준비 중 상태 카드 -->
+        <article id="dayOneCard" class="day-one">
+          <span class="pill"><span class="pulse" aria-hidden="true"></span>DAY 1 · 첫 상품 준비 중</span>
+          <div class="day-one-icon" aria-hidden="true">🛍️</div>
+          <h3>깨비짱픽의 첫 꿀템, 준비 중이에요</h3>
+          <p id="dayOneMsg" class="day-one-msg">AI 비서와 함께 첫 번째 꿀템을 고르고 있어요! 곧 1번 링크가 열립니다 ✨</p>
+          <a class="btn-instagram" href="https://www.instagram.com/kkaebijjang.pick/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5.2"></rect>
+              <circle cx="12" cy="12" r="4.1"></circle>
+              <circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span><strong>@kkaebijjang.pick</strong> 인스타그램 바로가기</span>
+          </a>
+          <p class="day-one-foot">인스타그램에서 새 꿀템 소식을 가장 먼저 받아보세요 💌</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p class="foot-disclosure">이 페이지의 링크를 통해 구매 시 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+      <p class="copyright">© 2026 <strong>깨비짱픽</strong> · @kkaebijjang.pick</p>
+    </footer>
+
+  </div>
+
+  <script>
+    /* ============================================================
+       [1] 상품 링크 데이터 — 링크를 추가·수정할 때는 여기만 고치면 됩니다.
+       ------------------------------------------------------------
+       • 쿠팡 파트너스 링크가 발급되면 아래 형식의 객체를 LINKS 배열에 추가하세요.
+       • 아직 발급되지 않은 링크를 임시(가짜) 주소로 채우지 마세요.
+       • url 이 비어 있는 항목은 화면에 표시되지 않습니다.
+
+       예시:
+       {
+         id: 1,
+         category: "겨울·방한",          // "겨울·방한" | "디지털·IT" | "살림·주방" | "육아"
+         emoji: "🧣",
+         title: "상품 이름",
+         desc: "한 줄 소개",
+         price: "9,900원",
+         url: "https://link.coupang.com/..."
+       }
+       ============================================================ */
+    const LINKS = [
+      // DAY 1 — 첫 쿠팡 파트너스 링크 발급 대기 중 (실제 링크만 여기에 추가)
+    ];
+
+    /* [2] 카테고리 · 고정 문구 (여기는 보통 그대로 두면 됩니다) */
+    const CATEGORIES = ["전체", "겨울·방한", "디지털·IT", "살림·주방", "육아"];
+    const INSTAGRAM_URL = "https://www.instagram.com/kkaebijjang.pick/";
+    const DAY_ONE_MESSAGE = "AI 비서와 함께 첫 번째 꿀템을 고르고 있어요! 곧 1번 링크가 열립니다 ✨";
+
+    (function () {
+      "use strict";
+
+      const state = { category: "전체", query: "" };
+
+      const tabsEl = document.getElementById("tabs");
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      const gridEl = document.getElementById("linkGrid");
+      const dayOneCard = document.getElementById("dayOneCard");
+      const dayOneMsg = document.getElementById("dayOneMsg");
+      const countEl = document.getElementById("resultCount");
+
+      /* 실제 링크가 있는 항목만 사용 */
+      const validLinks = () => LINKS.filter(function (item) {
+        return item && typeof item.url === "string" && /^https?:\/\//i.test(item.url.trim());
+      });
+
+      function buildTabs() {
+        tabsEl.replaceChildren();
+        CATEGORIES.forEach(function (cat) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab";
+          btn.dataset.cat = cat;
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", cat === state.category ? "true" : "false");
+          btn.textContent = cat;
+          btn.addEventListener("click", function () {
+            if (state.category === cat) return;
+            state.category = cat;
+            updateTabs();
+            render();
+            if (btn.scrollIntoView) {
+              btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+            }
+          });
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function updateTabs() {
+        Array.prototype.forEach.call(tabsEl.children, function (btn) {
+          btn.setAttribute("aria-selected", btn.dataset.cat === state.category ? "true" : "false");
+        });
+      }
+
+      function filteredLinks() {
+        const q = state.query.trim().toLowerCase();
+        return validLinks().filter(function (item) {
+          const inCategory = state.category === "전체" || item.category === state.category;
+          if (!inCategory) return false;
+          if (!q) return true;
+          const haystack = [item.title, item.desc, item.category, item.emoji]
+            .filter(Boolean).join(" ").toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      function emptyMessage() {
+        const q = state.query.trim();
+        const cat = state.category;
+        if (q && cat !== "전체") {
+          return "‘" + cat + "’ 카테고리에서 ‘" + q + "’ 꿀템은 아직 준비 중이에요. 곧 링크가 열립니다 ✨";
+        }
+        if (q) {
+          return "‘" + q + "’에 맞는 꿀템은 아직 준비 중이에요. 곧 링크가 열립니다 ✨";
+        }
+        if (cat !== "전체") {
+          return cat + " 꿀템도 AI 비서가 고르고 있어요! 곧 링크가 열립니다 ✨";
+        }
+        return DAY_ONE_MESSAGE;
+      }
+
+      function makeEl(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function buildCard(item, index) {
+        const card = makeEl("a", "link-card");
+        card.href = item.url.trim();
+        card.target = "_blank";
+        card.rel = "sponsored noopener noreferrer"; // 쿠팡 파트너스 링크: sponsored 표기 유지
+        card.dataset.cat = item.category || "";
+        card.setAttribute("aria-label", (item.title || "꿀템") + " — 쿠팡에서 보기 (새 창)");
+
+        const thumb = makeEl("span", "link-thumb", item.emoji || "🛍️");
+        thumb.setAttribute("aria-hidden", "true");
+
+        const body = makeEl("span", "link-body");
+
+        const meta = makeEl("span", "link-meta");
+        if (item.category) meta.appendChild(makeEl("span", "link-cat", item.category));
+        meta.appendChild(makeEl("span", "link-num", "#" + (typeof item.id === "number" ? item.id : index + 1)));
+        body.appendChild(meta);
+
+        body.appendChild(makeEl("strong", "link-title", item.title || "꿀템"));
+        if (item.desc) body.appendChild(makeEl("span", "link-desc", item.desc));
+
+        const foot = makeEl("span", "link-foot");
+        foot.appendChild(makeEl("span", "link-price", item.price || ""));
+        const go = makeEl("span", "link-go", "쿠팡에서 보기 →");
+        foot.appendChild(go);
+        body.appendChild(foot);
+
+        card.appendChild(thumb);
+        card.appendChild(body);
+        return card;
+      }
+
+      function render() {
+        const items = filteredLinks();
+        const hasFilter = state.query.trim() !== "" || state.category !== "전체";
+
+        if (items.length > 0) {
+          gridEl.replaceChildren();
+          items.forEach(function (item, i) { gridEl.appendChild(buildCard(item, i)); });
+          gridEl.hidden = false;
+          dayOneCard.hidden = true;
+          countEl.textContent = items.length + "개";
+        } else {
+          gridEl.replaceChildren();
+          gridEl.hidden = true;
+          dayOneCard.hidden = false;
+          dayOneMsg.textContent = emptyMessage();
+          countEl.textContent = "0개";
+          if (hasFilter) {
+            dayOneCard.setAttribute("data-filtered", "true");
+          } else {
+            dayOneCard.removeAttribute("data-filtered");
+          }
+        }
+      }
+
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value;
+        searchClear.hidden = state.query.length === 0;
+        render();
+      });
+
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        state.query = "";
+        searchClear.hidden = true;
+        searchInput.focus();
+        render();
+      });
+
+      /* 카테고리 필터 초기화용 공개 핸들 (테스트·확장용) */
+      window.KkaebiPick = {
+        render: render,
+        setCategory: function (cat) {
+          if (CATEGORIES.indexOf(cat) === -1) return;
+          state.category = cat;
+          updateTabs();
+          render();
+        }
+      };
+
+      buildTabs();
+      render();
+    })();
+  </script>
+</body>
+</html>
