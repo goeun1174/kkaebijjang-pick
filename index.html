@@ -564,7 +564,7 @@
     <!-- 프로필 -->
     <header class="profile">
       <div class="avatar-ring">
-        <img src="./profile.png" alt="깨비짱픽 프로필 — 윙크하며 손 흔드는 아기 도깨비" width="138" height="138">
+        <img src="./profile.png" alt="깨비짱픽 프로필 — 찹쌀떡 모찌 깨비짱" width="138" height="138">
       </div>
       <p class="handle"><span class="dot" aria-hidden="true"></span>@kkaebijjang.pick</p>
       <h1 class="brand">
@@ -638,7 +638,7 @@
        예시:
        {
          id: 1,
-         category: "겨울·방한",          // "겨울·방한" | "디지털·IT" | "살림·주방" | "육아"
+         category: "건강·차량",          // "건강·차량" | "겨울·방한" | "디지털·IT" | "살림·주방" | "육아"
          emoji: "🧣",
          title: "상품 이름",
          desc: "한 줄 소개",
@@ -647,11 +647,28 @@
        }
        ============================================================ */
     const LINKS = [
-      // DAY 1 — 첫 쿠팡 파트너스 링크 발급 대기 중 (실제 링크만 여기에 추가)
+      {
+        id: 1,
+        category: "건강·차량",
+        emoji: "🚗",
+        title: "바디공식 차량용 등받이쿠션",
+        desc: "장거리 운전 필수템 · 고밀도 메모리폼으로 허리 탄탄 지지 (분리 세탁 커버)",
+        price: "1만원대 · 로켓배송",
+        url: "https://link.coupang.com/a/jDyYVpxWbQ"
+      },
+      {
+        id: 2,
+        category: "건강·차량",
+        emoji: "🦵",
+        title: "텐톤 19단계조절 종아리 스트레칭보드",
+        desc: "퇴근 후 5분 종아리·아킬레스건 릴렉서 · 19단계 각도 조절",
+        price: "1만원대 · 로켓배송",
+        url: "https://link.coupang.com/a/jDy4xhFZFA"
+      }
     ];
 
     /* [2] 카테고리 · 고정 문구 (여기는 보통 그대로 두면 됩니다) */
-    const CATEGORIES = ["전체", "겨울·방한", "디지털·IT", "살림·주방", "육아"];
+    const CATEGORIES = ["전체", "건강·차량", "겨울·방한", "디지털·IT", "살림·주방", "육아"];
     const INSTAGRAM_URL = "https://www.instagram.com/kkaebijjang.pick/";
     const DAY_ONE_MESSAGE = "AI 비서와 함께 첫 번째 꿀템을 고르고 있어요! 곧 1번 링크가 열립니다 ✨";
 
